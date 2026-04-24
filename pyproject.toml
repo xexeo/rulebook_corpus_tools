@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rulebook-corpus-tools"
+version = "0.2.0"
+description = "Crawler, corpus builder, and BoardGameGeek enricher for game rulebook analysis corpora."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Rulebook Corpus Tools Maintainers" }
+]
+dependencies = [
+  "requests>=2.31.0",
+  "beautifulsoup4>=4.12.0",
+  "PyYAML>=6.0.0",
+  "pypdf>=4.0.0"
+]
+
+[project.optional-dependencies]
+language = [
+  "langdetect>=1.0.9"
+]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.6.0"
+]
+
+[project.scripts]
+rulebook-crawler = "rulebook_crawler.cli:main"
+rulebook-crawler-gui = "rulebook_crawler.app:main"
+rulebook-corpus-build = "rulebook_crawler.corpus_builder:main"
+rulebook-corpus-gui = "rulebook_crawler.corpus_builder_gui:main"
+rulebook-bgg-enrich = "rulebook_crawler.bgg_enricher:main"
+rulebook-bgg-gui = "rulebook_crawler.bgg_enricher_gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100

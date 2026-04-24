@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Local configuration
+config.local.yaml
+config.corpus.local.yaml
+*.local.yaml
+.env
+.env.*
+
+# Crawler/corpus data outputs, not version maintained
+rulebooks/
+corpus/
+downloads/
+logs/
+reports/
+cache/
+failed_html/
+
+# SQLite runtime files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Download partials and generated documents
+*.part
+*.tmp
+
+# Large generated/private corpus assets
+*.pdf
+*.txt
+
+# Keep source examples and docs even though runtime folders are ignored
+!config.example.yaml
+!config.corpus.example.yaml
+!README.md
+!docs/
+!src/
+!tests/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

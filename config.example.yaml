@@ -1,0 +1,66 @@
+base_url: "https://en.1jour-1jeu.com"
+rules_url_template: "https://en.1jour-1jeu.com/rules?orderBy=name&orderDir=ASC&page={page}"
+
+start_page: 1
+end_page: null
+
+output_dir: "./rulebooks"
+
+language_priority:
+  - English
+  - Portuguese
+  - French
+  - Spanish
+  - Italian
+
+crawler:
+  page_delay_seconds: 0.5
+  stop_after_empty_pages: 3
+  save_failed_html: true
+  obey_robots_txt: true
+  user_agent: "RulebookCrawler/0.1 (+https://en.1jour-1jeu.com/)"
+
+download:
+  initial_concurrency: 10
+  max_concurrency: 64
+  timeout_seconds: 45
+  retries: 3
+  backoff_seconds: 2.0
+  backoff_multiplier: 3.0
+  chunk_size_kb: 128
+  skip_existing_files: true
+  min_pdf_bytes: 1024
+  verify_pdf_header: true
+  verify_pdf_readable: true
+  download_delay_seconds: 0.1
+  random_jitter_seconds: 0.2
+
+filename:
+  template: "{title}__{language}__page-{page}__{hash}.pdf"
+  max_length: 220
+
+filters:
+  title_include_regex: null
+  title_exclude_regex: null
+  languages_only: null
+
+metadata:
+  write_sidecar_json: true
+  compute_sha256: true
+
+text_extraction:
+  enabled: true
+  write_txt: true
+  max_pages: null
+  verify_language_from_pdf_text: false
+
+reports:
+  enabled: true
+  formats:
+    - csv
+    - json
+    - markdown
+    - html
+
+logging:
+  level: "INFO"

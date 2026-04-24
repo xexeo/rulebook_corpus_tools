@@ -1,0 +1,115 @@
+rulebooks_dir: ./rulebooks
+corpus_dir: ./corpus
+private:
+  enabled: true
+  file_strategy: copy
+  include_pdf: true
+  include_txt: true
+  include_metadata_json: true
+  include_database_copy: true
+public:
+  include_source_urls: true
+  include_hashes: true
+  include_filenames: true
+  include_verbatim_headings: true
+  takedown_email: xexeo@ufrj.br
+derived:
+  write_rule_features: true
+  write_section_structure: true
+  write_mechanics_seed: true
+  write_annotation_template: true
+  write_aggregate_features: true
+text_analysis:
+  use_existing_txt: true
+  extract_text_if_missing: true
+  max_pages_if_extracting: 1000
+  min_heading_length: 3
+  max_heading_length: 80
+  write_txt: true
+corpus_metadata:
+  corpus_name: Game Rulebook Analysis Corpus
+  corpus_version: 0.1.0-local
+  built_by: Geraldo Xexéo
+  institution: LUDES - Laboratório de Ludologia, Engenharia e Simulação - PESC/COPPE/UFRJ
+  contact_email: xexeo@ufrj.br
+  build_date: '2026-04-24'
+  crawl_date: '2026-04-23'
+  source_description: Local crawl of public rulebook pages.
+  intended_release: local_private_plus_public_metadata
+  license_for_original_metadata: CC BY 4.0 suggested for original metadata and annotations
+  notes: This base was created from the information of rulebooks availabe in https://en.1jour-1jeu.com/
+classification:
+  victory_keywords:
+  - victory
+  - win
+  - winner
+  - end of the game
+  - game ends
+  - final scoring
+  - score
+  - points
+  setup_keywords:
+  - setup
+  - set up
+  - preparation
+  - components
+  turn_keywords:
+  - turn
+  - round
+  - phase
+  - action
+  - sequence of play
+  combat_keywords:
+  - combat
+  - attack
+  - defense
+  - damage
+  - battle
+  resource_keywords:
+  - resource
+  - spend
+  - pay
+  - cost
+  - gain
+  - discard
+  - draw
+  movement_keywords:
+  - move
+  - movement
+  - place
+  - adjacent
+  - space
+  - area
+  - board
+  hidden_information_keywords:
+  - hidden
+  - secret
+  - reveal
+  - face down
+  - hand
+  cooperation_keywords:
+  - cooperative
+  - cooperate
+  - team
+  - together
+bgg:
+  enabled: true
+  api_token_env: BGG_API_TOKEN
+  api_base: https://boardgamegeek.com/xmlapi2
+  request_delay_seconds: 5.0
+  timeout_seconds: 60
+  retries: 3
+  backoff_seconds: 10.0
+  cache_dir: ./corpus/cache/bgg
+  match_threshold: 0.88
+  ambiguous_threshold: 0.8
+  max_candidates_saved: 8
+  include_expansions: false
+  merge_into_public_manifest: true
+  enrich_private_sidecars: true
+  sidecar_bgg_key: bgg
+  write_raw_xml_cache: true
+  force_refresh: false
+  title_cleanup_patterns:
+  - \b(rulebook|rules|rulesheet|rule sheet|règles|regles|regra|regras|reglamento|regolamento)\b
+  - \b(in english|in french|in portuguese|in spanish|in italian)\b
